@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Calculadora Django</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f0f0f0;
+            padding: 30px;
+        }
+
+        .contenedor {
+
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+        }
+
+        input, select, button {
+
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .resultado {
+
+            margin-top: 20px;
+            background: #dff0d8;
+            padding: 15px;
+        }
+
+        .historial {
+
+            margin-top: 20px;
+            background: #eee;
+            padding: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Calculadora Web Django</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="number"
+            step="any"
+            name="numero1"
+            placeholder="Número 1"
+            required
+        >
+
+        <input
+            type="number"
+            step="any"
+            name="numero2"
+            placeholder="Número 2"
+        >
+
+        <select name="operacion">
+
+            <option value="sumar">Sumar</option>
+
+            <option value="restar">Restar</option>
+
+            <option value="multiplicar">Multiplicar</option>
+
+            <option value="dividir">Dividir</option>
+
+            <option value="potencia">Potencia</option>
+
+            <option value="raiz">Raíz</option>
+
+        </select>
+
+        <button type="submit">
+            Calcular
+        </button>
+
+    </form>
+
+    {% if resultado %}
+
+        <div class="resultado">
+
+            <h2>Resultado:</h2>
+
+            <p>{{ resultado }}</p>
+
+        </div>
+
+    {% endif %}
+
+    <div class="historial">
+
+        <h2>Historial</h2>
+
+        <ul>
+
+            {% for item in historial %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>
