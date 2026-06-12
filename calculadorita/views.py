@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.shortcuts import get_list_or_404
+from .models import Operacion
 
 from .operaciones import (
     sumar,
@@ -9,7 +11,40 @@ from .operaciones import (
     raiz
 )
 
-historial = []
+# historial = []
+historial = Operacion.objects.all().order_by('-fecha')
+
+
+def lista_operaciones(request):
+    
+    operaciones = Operacion.objects.all().order_by('-fecha')
+    
+    return render(
+        request,
+        "operaciones/lista.html",
+        {
+            "operaciones": operaciones
+        }
+    )
+    
+    
+def detalle_operacion(request, id):
+    
+    # operacion = Operacion.objects.get(id=id)
+    
+    operacion = get_list_or_404(
+        Operacion,
+        id=id
+    )
+    
+    return render(
+        request,
+        "operaciones/detalle.html",
+        {
+            "operacion": operacion
+        }
+    )
+    
 
 
 def inicio(request):
@@ -63,7 +98,11 @@ def inicio(request):
 
             texto = f"√{numero1} = {resultado}"
 
-        historial.append(texto)
+        # historial.append(texto)
+        Operacion.objects.create(
+            operacion=texto,
+            resultado=str(resultado)
+        )
 
     return render(request, "index.html", {
         "resultado": resultado,

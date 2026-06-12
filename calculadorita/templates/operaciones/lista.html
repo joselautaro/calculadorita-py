@@ -1,0 +1,19 @@
+<h1>Historial de Operaciones</h1>
+
+<ul>
+
+{% for operacion in operaciones %}
+
+<li>
+
+<a href="/operaciones/{{ operacion.id }}/">
+
+{{ operacion.operacion }}
+
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
